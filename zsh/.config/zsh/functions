@@ -19,6 +19,7 @@ ff() { fzf --preview 'bat --style=numbers --color=always {}'; }
 eff() { $EDITOR "$(ff)"; }
 
 n() { if [ "$#" -eq 0 ]; then command nvim . ; else command nvim "$@"; fi; }
+yay() { (mise deactivate; command yay "$@") }
 
 # Wrap ssh to clean up the terminal and reconnect when a connection drops.
 #
