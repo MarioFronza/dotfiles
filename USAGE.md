@@ -40,8 +40,9 @@ TUIs (impala, bluetui, wiremix, btop) open in a floating terminal; `q` or
 - `Super+/` opens the main menu. `Esc` goes back one level; opened from a
   key or the bar, it closes instead.
   - Apps: the launcher.
-  - Capture: `Region` (drag a box) or `Screen`. Opens satty to annotate;
-    save with `Ctrl+s` to `~/Pictures/screenshots`, copy with `Ctrl+c`.
+  - Capture: `Region` (drag a box) or `Screen`. The shot goes to the
+    clipboard right away and opens in satty; each annotation updates the
+    clipboard. `Ctrl+s` saves to `~/Pictures/screenshots`.
   - Setup: Wi-Fi, Bluetooth, Audio, Profile (CPU power profile, current one
     preselected), Monitor (btop).
   - Style: Wallpaper, from `~/Pictures/wallpapers`. `Default` drops the

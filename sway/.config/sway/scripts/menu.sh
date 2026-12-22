@@ -37,7 +37,7 @@ capture_menu() {
     *) back_to main_menu; return ;;
   esac
   mkdir -p ~/Pictures/screenshots
-  grim "${region[@]}" - | satty --filename - --copy-command wl-copy \
+  grim "${region[@]}" - | tee >(wl-copy) | satty --filename - --copy-command wl-copy --auto-copy \
     --output-filename ~/Pictures/screenshots/"$(date +%F_%T)".png
 }
 
