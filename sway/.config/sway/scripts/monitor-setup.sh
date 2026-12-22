@@ -85,7 +85,7 @@ last=$(fingerprint)
 swaymsg -t subscribe -m '["output"]' | while read -r _; do
   sleep 0.3
   now=$(fingerprint)
-  [ "$now" = "$last" ] && continue
+  [ "$now" = "$last" ] && [ -z "$(best_modes true | awk -v internal="$INTERNAL" '$1 != internal')" ] && continue
   last=$now
   apply
 done
