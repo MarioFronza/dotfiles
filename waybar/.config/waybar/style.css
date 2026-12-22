@@ -48,28 +48,51 @@ window#waybar {
   padding: 0 8px;
 }
 
+#custom-menu {
+  color: @accent;
+  font-size: 18px;
+  padding: 0 10px 0 4px;
+}
+
 #pulseaudio,
+#bluetooth,
 #network,
 #power-profiles-daemon,
 #cpu,
 #memory,
-#battery {
+#battery,
+#custom-power {
   padding: 0 12px;
+}
+
+#custom-menu:hover,
+#custom-power:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#power-profiles-daemon:hover,
+#cpu:hover,
+#memory:hover {
+  color: @accent;
 }
 
 #network.disconnected {
   color: @inactive;
 }
 
-#pulseaudio.muted {
+#pulseaudio.muted,
+#bluetooth.off,
+#bluetooth.disabled {
   color: @inactive;
 }
 
+#bluetooth,
 #network,
 #power-profiles-daemon,
 #cpu,
 #memory,
-#battery {
+#battery,
+#custom-power {
   border-left: 1px solid alpha(@inactive, 0.5);
   margin: 5px 0;
 }

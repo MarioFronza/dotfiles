@@ -2,6 +2,7 @@
     "height": 30,
     "spacing": 0,
     "modules-left": [
+        "custom/menu",
         "sway/workspaces",
         "sway/mode",
         "sway/scratchpad"
@@ -11,11 +12,13 @@
     ],
     "modules-right": [
         "pulseaudio",
+        "bluetooth",
         "network",
         "power-profiles-daemon",
         "cpu",
         "memory",
-        "battery"
+        "battery",
+        "custom/power"
     ],
     "sway/workspaces": {
         "disable-click": true,
@@ -40,10 +43,12 @@
     },
     "cpu": {
         "format": "{usage}% ",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/menu.sh monitor"
     },
     "memory": {
-        "format": "{}% "
+        "format": "{}% ",
+        "on-click": "~/.config/sway/scripts/menu.sh monitor"
     },
     "battery": {
         "states": {
@@ -68,7 +73,8 @@
         "tooltip-format": "{ifname} via {gwaddr} 󰈀",
         "format-linked": "{ifname} (No IP) 󰈀",
         "format-disconnected": "Disconnected ⚠",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/menu.sh wifi"
     },
     "pulseaudio": {
         "format": "{volume}% {icon}",
@@ -83,7 +89,9 @@
                 "",
                 ""
             ]
-        }
+        },
+        "on-click": "~/.config/sway/scripts/menu.sh audio",
+        "on-click-right": "swayosd-client --output-volume mute-toggle"
     },
     "power-profiles-daemon": {
         "format": "{icon}",
@@ -92,6 +100,26 @@
             "performance": "",
             "balanced": "",
             "power-saver": ""
-        }
+        },
+        "on-click-right": "~/.config/sway/scripts/menu.sh profile"
+    },
+    "custom/menu": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/menu.sh"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/menu.sh system"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/sway/scripts/menu.sh bluetooth"
     }
 }

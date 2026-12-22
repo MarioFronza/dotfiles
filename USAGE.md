@@ -11,9 +11,10 @@ defaults are left to their man pages.
 |---|---|
 | `Super+Enter` | Terminal (alacritty) |
 | `Super+Space` | App launcher (fuzzel) |
+| `Super+/` | System menu |
 | `Super+Shift+q` | Close window |
-| `Super+Escape` | Power menu |
-| `Super+Shift+t` | Screenshot menu |
+| `Super+Escape` | System (power) menu |
+| `Super+Shift+t` | Capture menu |
 | `Super+Shift+p` | CPU power profile menu |
 | `Super+Shift+w` | Wi-Fi (impala) |
 | `Super+Shift+b` | Bluetooth (bluetui) |
@@ -32,13 +33,27 @@ screen locks before suspend.
 
 ## Menus
 
-Each menu opens in a terminal; pick with arrows and `Enter`, `Esc` cancels.
-They are zsh functions, so they run from a shell too.
+Menus open in fuzzel; type to filter, `Enter` picks, `Esc` cancels. The
+TUIs (impala, bluetui, wiremix, btop) open in a floating terminal; `q` or
+`Esc` closes them.
 
-- `shot`: `Region` (drag a box) or `Screen`. Opens satty to annotate; save
-  with `Ctrl+s` to `~/Pictures/screenshots`, copy with `Ctrl+c`.
-- `perf`: switch the CPU power profile (the list depends on the hardware).
-- `power`: Lock, Suspend, Reboot, Poweroff.
+- `Super+/` opens the main menu. `Esc` goes back one level; opened from a
+  key or the bar, it closes instead.
+  - Apps: the launcher.
+  - Capture: `Region` (drag a box) or `Screen`. Opens satty to annotate;
+    save with `Ctrl+s` to `~/Pictures/screenshots`, copy with `Ctrl+c`.
+  - Setup: Wi-Fi, Bluetooth, Audio, Profile (CPU power profile, current one
+    preselected), Monitor (btop).
+  - Style: Wallpaper, from `~/Pictures/wallpapers`. `Default` drops the
+    override in `~/.config/sway/config.d/wallpaper`.
+  - System: Lock, Suspend, Logout, Reboot, Poweroff.
+
+The bar is clickable: the Arch logo opens the main menu, the power icon
+the System menu. Audio, Bluetooth, network, CPU and memory open their TUI.
+Right click on audio mutes; on the profile icon it opens the profile menu,
+a left click cycles profiles.
+
+The `shot`, `perf` and `power` zsh functions do the same from a shell.
 
 ## Shell
 
