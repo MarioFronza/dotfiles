@@ -21,8 +21,8 @@
         "custom/power"
     ],
     "sway/workspaces": {
-        "disable-click": true,
-        "disable-scroll": true
+        "disable-scroll": true,
+        "cursor": true
     },
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
