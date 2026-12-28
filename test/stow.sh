@@ -2,7 +2,9 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-PACKAGES=(alacritty btop claude fuzzel git github gtk mako mise nvim sway swaylock swayosd tmux waybar zsh)
+PACKAGES=()
+while IFS= read -r dir; do PACKAGES+=("$dir"); done \
+  < <(find "$REPO" -maxdepth 1 -mindepth 1 -type d ! -name '.*' ! -name test -exec basename {} \; | sort)
 
 failures=0
 
@@ -31,6 +33,23 @@ assert_not_linked() {
 assert_not_linked btop    .config/btop/btop.conf
 assert_not_linked claude  .claude/settings.json
 assert_not_linked git     .config/git/identity.example
+
+for pkg in "${PACKAGES[@]}"; do
+  if ! grep -qE "^[a-z_]+=\(.*\b$pkg\b" "$REPO/install.sh"; then
+    echo "FAIL: $pkg is in no package list of install.sh"
+    failures=$((failures + 1))
+  fi
+done
+
+if ! "$REPO/install.sh" --list | grep -qx sway; then
+  echo "FAIL: install.sh --list leaves the desktop out on Linux"
+  failures=$((failures + 1))
+fi
+
+if WSL_DISTRO_NAME=Arch "$REPO/install.sh" --list | grep -qx sway; then
+  echo "FAIL: install.sh --list keeps the desktop on WSL"
+  failures=$((failures + 1))
+fi
 
 if [[ $failures -gt 0 ]]; then
   exit 1

@@ -11,17 +11,19 @@ system files and everything else outside `$HOME`.
 
 ```bash
 git clone https://github.com/MarioFronza/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-stow --no-folding -t ~ alacritty btop claude fuzzel git github gtk mako mise nvim sway swaylock swayosd tmux waybar zsh
-cp claude/.claude/settings.json ~/.claude/settings.json
-cp btop/.config/btop/btop.conf ~/.config/btop/btop.conf
-cp git/.config/git/identity.example ~/.config/git/identity   # then fill it in
+~/dotfiles/install.sh
+cp ~/dotfiles/git/.config/git/identity.example ~/.config/git/identity   # then fill it in
 ```
+
+`install.sh` stows the packages that fit the OS: the shared ones
+everywhere, plus the Wayland desktop (sway, waybar, fuzzel...) on Linux
+outside WSL. `install.sh --list` prints them. Re-running it is safe.
 
 `--no-folding` links files, never whole directories, so runtime state in
 `~/.claude` and `~/.config/*` stays out of the repo.
 
-Three files are never linked (see each package's `.stow-local-ignore`):
+Three files are never linked (see each package's `.stow-local-ignore`).
+`install.sh` copies the first two when they are missing:
 
 - `claude/.claude/settings.json`: Claude Code rewrites it on `/model`,
   `/theme` and plugin toggles, so it is copied once instead.

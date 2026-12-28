@@ -26,9 +26,14 @@ claude/    .claude/CLAUDE.md .claude/skills/...  (settings.json copied, not link
 btop/      .config/btop/btop.conf               (copied, not linked)
 ```
 
-- Cloned to `~/dotfiles`. Install: `stow --no-folding -t ~ <package>`.
+- Cloned to `~/dotfiles`. Install: `install.sh`, which stows the packages
+  listed for the OS (`shared`, `linux_desktop`). A new package goes in one
+  of those lists, or `test/stow.sh` fails. It runs on macOS's bash 3.2.
   `--no-folding` is mandatory: `~/.claude` and `~/.config/*` hold runtime
   state that must not land in the repo.
+- Shared packages work on Linux, macOS and WSL. OS-only bits inside them
+  are guarded at runtime (`$OSTYPE`, `command -v`), never forked into a
+  copy of the file.
 - Repo-root files (`README.md`, `CLAUDE.md`) sit outside package dirs, so stow
   never sees them.
 - Identity and secrets (`~/.config/git/identity`) stay out; ship `*.example`.
