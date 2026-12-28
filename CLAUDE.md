@@ -10,6 +10,9 @@ macOS or other Linux systems belong here too. On Arch it is consumed by
 
 - Config files only. No package lists, no `sudo`, no hardware detection, no
   install scripts beyond a thin stow wrapper.
+- Temporary exception until a mac-setup repo exists: `Brewfile` and
+  `macos/defaults.sh` live here, then move there. `macos/` is not a stow
+  package.
 - Packages, GPU drivers, system files (`/etc`, udev, services) and the login
   shell live in arch-linux-setup.
 - One source of truth per file. If a config exists in both repos, it's a bug.

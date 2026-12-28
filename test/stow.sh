@@ -4,7 +4,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 PACKAGES=()
 while IFS= read -r dir; do PACKAGES+=("$dir"); done \
-  < <(find "$REPO" -maxdepth 1 -mindepth 1 -type d ! -name '.*' ! -name test -exec basename {} \; | sort)
+  < <(find "$REPO" -maxdepth 1 -mindepth 1 -type d ! -name '.*' ! -name test ! -name macos -exec basename {} \; | sort)
 
 failures=0
 
