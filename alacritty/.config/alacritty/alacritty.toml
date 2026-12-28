@@ -17,6 +17,8 @@ padding.x = 14
 padding.y = 14
 decorations = "None"
 opacity = 0.9
+# macOS only, ignored elsewhere: Option sends Alt, which tmux binds.
+option_as_alt = "Both"
 
 [keyboard]
 bindings = [
