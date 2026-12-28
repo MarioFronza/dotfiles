@@ -51,6 +51,16 @@ if WSL_DISTRO_NAME=Arch "$REPO/install.sh" --list | grep -qx sway; then
   failures=$((failures + 1))
 fi
 
+fake_bin=$(mktemp -d)
+printf '#!/bin/sh\necho Darwin\n' > "$fake_bin/uname"
+chmod +x "$fake_bin/uname"
+macos_list=$(PATH="$fake_bin:$PATH" "$REPO/install.sh" --list)
+rm -rf "$fake_bin"
+if ! grep -qx aerospace <<<"$macos_list" || grep -qx sway <<<"$macos_list"; then
+  echo "FAIL: install.sh --list on macOS must add aerospace and leave the desktop out"
+  failures=$((failures + 1))
+fi
+
 if [[ $failures -gt 0 ]]; then
   exit 1
 fi

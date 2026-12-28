@@ -6,12 +6,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 shared=(alacritty btop claude git github mise nvim tmux zsh)
 linux_desktop=(fuzzel gtk mako sway swaylock swayosd waybar)
+macos=(aerospace)
 
 packages=("${shared[@]}")
-# WSL is Linux without a Wayland desktop of its own.
-if [[ $(uname -s) == Linux && -z ${WSL_DISTRO_NAME:-} ]]; then
-  packages+=("${linux_desktop[@]}")
-fi
+case $(uname -s) in
+  # WSL is Linux without a Wayland desktop of its own.
+  Linux) [[ -n ${WSL_DISTRO_NAME:-} ]] || packages+=("${linux_desktop[@]}") ;;
+  Darwin) packages+=("${macos[@]}") ;;
+esac
 
 if [[ ${1:-} == --list ]]; then
   printf '%s\n' "${packages[@]}"

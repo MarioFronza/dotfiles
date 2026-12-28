@@ -57,6 +57,25 @@ a left click cycles profiles.
 The `shot`, `perf` and `power` zsh functions do the same from a shell
 (Linux only).
 
+## macOS (AeroSpace)
+
+`aerospace/.config/aerospace/aerospace.toml` mirrors the sway keys with
+`Cmd` in place of `Super`, so it takes over those app shortcuts (find,
+browser tabs, reload, the `Cmd+Shift+3/4/5` screenshots).
+
+| Key | Does |
+|---|---|
+| `Cmd+Enter` | Terminal (alacritty) |
+| `Cmd+Space` | Spotlight, left alone as the launcher |
+| `Cmd+/` | System Settings |
+| `Cmd+Shift+t` | Capture a region to the clipboard |
+| `Cmd+Ctrl+h/j/k/l` | Join with the neighbour (sway's split) |
+| `Cmd+e` / `Cmd+.` | Toggle split orientation / accordion |
+| `Cmd+Alt+h/l` | Send the window to the previous / next monitor |
+
+Focus, move, workspaces, fullscreen, float and resize mode use the same
+keys as sway. There is no scratchpad, and the config reloads on save.
+
 ## Shell
 
 | Command | Does |

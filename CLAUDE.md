@@ -27,7 +27,7 @@ btop/      .config/btop/btop.conf               (copied, not linked)
 ```
 
 - Cloned to `~/dotfiles`. Install: `install.sh`, which stows the packages
-  listed for the OS (`shared`, `linux_desktop`). A new package goes in one
+  listed for the OS (`shared`, `linux_desktop`, `macos`). A new package goes in one
   of those lists, or `test/stow.sh` fails. It runs on macOS's bash 3.2.
   `--no-folding` is mandatory: `~/.claude` and `~/.config/*` hold runtime
   state that must not land in the repo.

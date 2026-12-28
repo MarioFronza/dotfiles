@@ -1,0 +1,109 @@
+# macOS counterpart of sway/.config/sway/config. Same keys with Cmd in place
+# of Super, minus what macOS already does (Spotlight, media keys) or what
+# AeroSpace has no command for (scratchpad, focus parent).
+# Keep ~/.aerospace.toml absent: two configs make AeroSpace refuse both.
+
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# sway: gaps inner 8
+[gaps]
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.bottom = 8
+outer.top = 8
+outer.right = 8
+
+[mode.main.binding]
+cmd-enter = 'exec-and-forget open -na Alacritty'
+cmd-shift-q = 'close'
+# sway's Super+/ system menu
+cmd-slash = 'exec-and-forget open -a "System Settings"'
+# sway's capture menu: drag a region, straight to the clipboard
+cmd-shift-t = 'exec-and-forget screencapture -ic'
+
+# Crosses monitors like sway does
+cmd-h = 'focus --boundaries all-monitors-outer-frame left'
+cmd-j = 'focus --boundaries all-monitors-outer-frame down'
+cmd-k = 'focus --boundaries all-monitors-outer-frame up'
+cmd-l = 'focus --boundaries all-monitors-outer-frame right'
+
+cmd-shift-h = 'move left'
+cmd-shift-j = 'move down'
+cmd-shift-k = 'move up'
+cmd-shift-l = 'move right'
+
+cmd-alt-h = 'move-node-to-monitor --wrap-around prev'
+cmd-alt-l = 'move-node-to-monitor --wrap-around next'
+
+# sway's splith/splitv. With flatten normalization on, AeroSpace splits by
+# joining the focused window with a neighbour.
+cmd-ctrl-h = 'join-with left'
+cmd-ctrl-j = 'join-with down'
+cmd-ctrl-k = 'join-with up'
+cmd-ctrl-l = 'join-with right'
+
+# sway: Super+e toggles split, Super+s/w stack or tab (accordion here)
+cmd-e = 'layout tiles horizontal vertical'
+cmd-period = 'layout accordion horizontal vertical'
+cmd-f = 'fullscreen'
+cmd-shift-space = 'layout floating tiling'
+
+cmd-1 = 'workspace 1'
+cmd-2 = 'workspace 2'
+cmd-3 = 'workspace 3'
+cmd-4 = 'workspace 4'
+cmd-5 = 'workspace 5'
+cmd-6 = 'workspace 6'
+cmd-7 = 'workspace 7'
+cmd-8 = 'workspace 8'
+cmd-9 = 'workspace 9'
+cmd-0 = 'workspace 10'
+
+cmd-shift-1 = 'move-node-to-workspace 1'
+cmd-shift-2 = 'move-node-to-workspace 2'
+cmd-shift-3 = 'move-node-to-workspace 3'
+cmd-shift-4 = 'move-node-to-workspace 4'
+cmd-shift-5 = 'move-node-to-workspace 5'
+cmd-shift-6 = 'move-node-to-workspace 6'
+cmd-shift-7 = 'move-node-to-workspace 7'
+cmd-shift-8 = 'move-node-to-workspace 8'
+cmd-shift-9 = 'move-node-to-workspace 9'
+cmd-shift-0 = 'move-node-to-workspace 10'
+
+cmd-r = 'mode resize'
+
+[mode.resize.binding]
+h = 'resize width -50'
+j = 'resize height +50'
+k = 'resize height -50'
+l = 'resize width +50'
+left = 'resize width -50'
+down = 'resize height +50'
+up = 'resize height -50'
+right = 'resize width +50'
+shift-h = 'resize width -100'
+shift-j = 'resize height +100'
+shift-k = 'resize height -100'
+shift-l = 'resize width +100'
+enter = 'mode main'
+esc = 'mode main'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
