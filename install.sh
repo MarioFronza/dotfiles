@@ -6,7 +6,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 shared=(alacritty btop claude git github mise nvim tmux zsh)
 linux_desktop=(fuzzel gtk mako sway swaylock swayosd waybar)
-macos=(aerospace)
+macos=(aerospace alacritty-macos)
 
 packages=("${shared[@]}")
 case $(uname -s) in

@@ -36,7 +36,9 @@ btop/      .config/btop/btop.conf               (copied, not linked)
   state that must not land in the repo.
 - Shared packages work on Linux, macOS and WSL. OS-only bits inside them
   are guarded at runtime (`$OSTYPE`, `command -v`), never forked into a
-  copy of the file.
+  copy of the file. A config that cannot branch at runtime (alacritty)
+  imports an override file that only an OS package (`alacritty-macos`)
+  provides.
 - Repo-root files (`README.md`, `CLAUDE.md`) sit outside package dirs, so stow
   never sees them.
 - Identity and secrets (`~/.config/git/identity`) stay out; ship `*.example`.
