@@ -31,7 +31,8 @@ usage_7d=$(echo "$input" | jq -r 'if .rate_limits.seven_day.used_percentage then
 # `touch` claims the slot up front so rapid refreshes don't fire duplicate
 # requests while one is in flight; the fetch is detached so it never blocks.
 cache_file="/tmp/claude-fable-usage"
-mtime=$(stat -c %Y "$cache_file" 2>/dev/null || echo 0)
+# GNU stat first, BSD (macOS) stat second.
+mtime=$(stat -c %Y "$cache_file" 2>/dev/null || stat -f %m "$cache_file" 2>/dev/null || echo 0)
 if [ $(( $(date +%s) - mtime )) -ge 60 ]; then
   touch "$cache_file"
   version=$(echo "$input" | jq -r '.version // "2.1.0"')

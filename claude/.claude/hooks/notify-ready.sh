@@ -28,6 +28,8 @@ if command -v paplay >/dev/null 2>&1; then
   paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null &
 elif command -v canberra-gtk-play >/dev/null 2>&1; then
   canberra-gtk-play -i complete 2>/dev/null &
+elif command -v afplay >/dev/null 2>&1; then
+  afplay /System/Library/Sounds/Glass.aiff 2>/dev/null &
 fi
 
 # Highlight tmux window in status bar (reset happens on window enter via tmux hook)
