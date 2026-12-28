@@ -41,21 +41,28 @@ for pkg in "${PACKAGES[@]}"; do
   fi
 done
 
-if ! "$REPO/install.sh" --list | grep -qx sway; then
+# install.sh --list as if run on the OS that uname prints ($1).
+list_on() {
+  local fake_bin out
+  fake_bin=$(mktemp -d)
+  printf '#!/bin/sh\necho %s\n' "$1" > "$fake_bin/uname"
+  chmod +x "$fake_bin/uname"
+  out=$(PATH="$fake_bin:$PATH" "$REPO/install.sh" --list)
+  rm -rf "$fake_bin"
+  printf '%s\n' "$out"
+}
+
+if ! list_on Linux | grep -qx sway; then
   echo "FAIL: install.sh --list leaves the desktop out on Linux"
   failures=$((failures + 1))
 fi
 
-if WSL_DISTRO_NAME=Arch "$REPO/install.sh" --list | grep -qx sway; then
+if WSL_DISTRO_NAME=Arch list_on Linux | grep -qx sway; then
   echo "FAIL: install.sh --list keeps the desktop on WSL"
   failures=$((failures + 1))
 fi
 
-fake_bin=$(mktemp -d)
-printf '#!/bin/sh\necho Darwin\n' > "$fake_bin/uname"
-chmod +x "$fake_bin/uname"
-macos_list=$(PATH="$fake_bin:$PATH" "$REPO/install.sh" --list)
-rm -rf "$fake_bin"
+macos_list=$(list_on Darwin)
 if ! grep -qx aerospace <<<"$macos_list" || grep -qx sway <<<"$macos_list"; then
   echo "FAIL: install.sh --list on macOS must add aerospace and leave the desktop out"
   failures=$((failures + 1))
