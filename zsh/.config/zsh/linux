@@ -1,0 +1,40 @@
+# Linux only: sourced by .zshrc when $OSTYPE is linux.
+
+alias wifi='impala'
+alias bt='bluetui'
+alias audio='wiremix'
+
+yay() { (mise deactivate; command yay "$@") }
+
+power() {
+  case "$(gum choose Lock Suspend Reboot Poweroff)" in
+    Lock) swaylock ;;
+    Suspend) systemctl suspend ;;
+    Reboot) systemctl reboot ;;
+    Poweroff) systemctl poweroff ;;
+  esac
+}
+
+shot() {
+  local edit='satty --filename - --copy-command wl-copy --output-filename ~/Pictures/screenshots/$(date +%F_%T).png'
+  mkdir -p ~/Pictures/screenshots
+  case "$(gum choose Region Screen)" in
+    Region) setsid -f sh -c "sleep 0.2; grim -g \"\$(slurp)\" - | $edit" >/dev/null 2>&1 ;;
+    Screen) setsid -f sh -c "sleep 0.2; grim - | $edit" >/dev/null 2>&1 ;;
+  esac
+}
+
+perf() {
+  local current profiles chosen
+  current=$(busctl --system --json=short get-property net.hadess.PowerProfiles \
+    /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile | jq -r .data)
+  profiles=$(busctl --system --json=short get-property net.hadess.PowerProfiles \
+    /net/hadess/PowerProfiles net.hadess.PowerProfiles Profiles \
+    | jq -r '.data[].Profile.data')
+
+  chosen=$(echo "$profiles" | gum choose --header "CPU perf profile (current: $current)")
+  [ -z "$chosen" ] && return
+
+  busctl --system set-property net.hadess.PowerProfiles /net/hadess/PowerProfiles \
+    net.hadess.PowerProfiles ActiveProfile s "$chosen"
+}

@@ -10,10 +10,6 @@ alias ....='cd ../../..'
 compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
 alias decompress='tar -xzf'
 
-alias wifi='impala'
-alias bt='bluetui'
-alias audio='wiremix'
-
 alias t='tmux new-session -A -s Work'
 
 alias git='nocorrect git'

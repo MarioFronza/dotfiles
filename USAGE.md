@@ -54,7 +54,8 @@ the System menu. Audio, Bluetooth, network, CPU and memory open their TUI.
 Right click on audio mutes; on the profile icon it opens the profile menu,
 a left click cycles profiles.
 
-The `shot`, `perf` and `power` zsh functions do the same from a shell.
+The `shot`, `perf` and `power` zsh functions do the same from a shell
+(Linux only).
 
 ## Shell
 
@@ -68,7 +69,7 @@ The `shot`, `perf` and `power` zsh functions do the same from a shell.
 | `fip <host> <port>...` / `dip` / `lip` | Forward ports from a host over SSH / stop / list |
 | `compress <dir>` / `decompress <file>` | tar.gz in and out |
 | `ls`, `lt` | eza listing and tree; `lsa`, `lta` include hidden files |
-| `wifi`, `bt`, `audio` | Same TUIs as the sway keys |
+| `wifi`, `bt`, `audio` | Same TUIs as the sway keys (Linux only) |
 
 Up and Down search history by what is already typed. `ssh` reconnects on
 its own when an interactive session drops.
