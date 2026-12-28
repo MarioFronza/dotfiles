@@ -32,6 +32,31 @@ Three files are never linked (see each package's `.stow-local-ignore`).
 - `git/.config/git/identity.example`: template for `identity`, which holds
   your name, email and signing key and stays untracked.
 
+## macOS
+
+On Apple Silicon, with Homebrew in `/opt/homebrew`:
+
+1. Install [Homebrew](https://brew.sh).
+2. Clone the repo: `git clone https://github.com/MarioFronza/dotfiles.git ~/dotfiles && cd ~/dotfiles`.
+3. Install the dependencies: `brew bundle --file=Brewfile`.
+4. Install tmux's plugin manager:
+   `git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm`.
+   Then start tmux and press prefix + `I` (prefix is `Ctrl+a`).
+5. Stow the configs: `./install.sh`.
+6. Create the git identity: `cp git/.config/git/identity.example ~/.config/git/identity`,
+   then fill in name, email and signing key. Commits fail until it exists,
+   because `commit.gpgsign` is on.
+7. Remove `~/.aerospace.toml` if it exists. AeroSpace refuses to start
+   with two configs, and this repo's is `~/.config/aerospace/aerospace.toml`.
+8. Open AeroSpace once and grant it Accessibility (System Settings >
+   Privacy & Security > Accessibility).
+9. Optional: `./macos/defaults.sh` for Dock, keyboard and Finder settings.
+   Writing `com.apple.universalaccess` needs Full Disk Access for the
+   terminal app.
+
+mise and rtk are optional: the shell skips mise when it is missing, and
+the Claude hook skips rtk.
+
 ## Wallpaper
 
 The repo ships one default wallpaper. To use another one on a single
