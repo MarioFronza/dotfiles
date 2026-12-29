@@ -26,7 +26,9 @@ Three files are never linked (see each package's `.stow-local-ignore`).
 `install.sh` copies the first two when they are missing:
 
 - `claude/.claude/settings.json`: Claude Code rewrites it on `/model`,
-  `/theme` and plugin toggles, so it is copied once instead.
+  `/theme` and plugin toggles, so it is copied instead. When it already
+  exists, `install.sh` merges the repo's keys into it with `jq`: the repo
+  wins on the keys it sets, the rest stays.
 - `btop/.config/btop/btop.conf`: btop rewrites it on exit, so it is copied
   once too.
 - `git/.config/git/identity.example`: template for `identity`, which holds

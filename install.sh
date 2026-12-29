@@ -22,6 +22,13 @@ fi
 
 stow --no-folding -t ~ "${packages[@]}"
 
-# Their apps rewrite these at runtime, so they are copied once, never linked.
-[[ -e ~/.claude/settings.json ]] || cp claude/.claude/settings.json ~/.claude/settings.json
+# Their apps rewrite these at runtime, so they are copied, never linked.
+# Claude's keeps what it wrote at runtime; the repo wins on the keys it sets.
+claude_settings=~/.claude/settings.json
+if [[ ! -e $claude_settings ]]; then
+  cp claude/.claude/settings.json "$claude_settings"
+elif command -v jq >/dev/null 2>&1; then
+  jq -s '.[0] * .[1]' "$claude_settings" claude/.claude/settings.json > "$claude_settings.tmp"
+  mv "$claude_settings.tmp" "$claude_settings"
+fi
 [[ -e ~/.config/btop/btop.conf ]] || cp btop/.config/btop/btop.conf ~/.config/btop/btop.conf
