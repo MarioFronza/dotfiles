@@ -39,6 +39,7 @@ for gap in Left Right Top Bottom Between; do
   tiling "screenGap$gap" 8
 done
 tiling noTileBorder true
+tiling monocleMaximize false # maximized windows lose the gaps
 kwin Windows FocusPolicy FocusFollowsMouse
 kwin Windows DelayFocusInterval 0
 kwin Plugins krohnkiteEnabled true
