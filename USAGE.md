@@ -77,8 +77,8 @@ What differs:
 There are 10 fixed workspaces and no manual split or scratchpad.
 
 The bar follows waybar's order and shows only the workspaces with windows.
-CPU and memory open btop, the power icon opens the logout screen. The arrow
-hides the tray: notifications, clipboard, brightness and apps like Steam.
+The last icon opens the logout screen. The arrow hides the tray:
+notifications, clipboard, brightness and apps like Steam.
 
 ## macOS (AeroSpace)
 

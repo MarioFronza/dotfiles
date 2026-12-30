@@ -73,9 +73,6 @@ It installs [Krohnkite](https://codeberg.org/anametologin/Krohnkite) in
 first run saves the previous config in `~/.local/state/kde-sway/before`;
 `~/.config/kde-sway/shortcuts.py undo` restores the old keys.
 
-If the bar shows boxes instead of icons, the font was installed after Plasma
-started: `systemctl --user restart plasma-plasmashell`.
-
 ## Wallpaper
 
 The repo ships one default wallpaper. To use another one on a single

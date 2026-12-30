@@ -1,6 +1,6 @@
 // Top bar in waybar's order. Replaces the existing panels once; later runs
-// leave the bar alone. Remove the power widget to have it built again.
-var done = panels().some(function (p) { return p.widgets("local.power.sway").length > 0; });
+// leave the bar alone. Remove the workspaces widget to have it built again.
+var done = panels().some(function (p) { return p.widgets("local.workspaces.sway").length > 0; });
 if (done) {
     print("panel already set up");
 } else {
@@ -43,9 +43,8 @@ if (done) {
     add("org.kde.plasma.volume", "General", {});
     add("org.kde.plasma.bluetooth", "General", {});
     add("org.kde.plasma.networkmanagement", "General", {});
-    add("local.load.sway", "General", {});
-    add("org.kde.plasma.battery", "General", { showPercentage: false });
-    add("local.power.sway", "General", {});
+    add("org.kde.plasma.battery", "General", {});
+    add("org.kde.plasma.lock_logout", "General", { show_lockScreen: false, show_requestLogoutScreen: true });
 
     old.forEach(function (p) { p.remove(); });
     print("panel created");
