@@ -76,9 +76,8 @@ What differs:
 
 There are 10 fixed workspaces and no manual split or scratchpad.
 
-The bar follows waybar's order and shows only the workspaces with windows.
-The last icon opens the logout screen. The arrow hides the tray:
-notifications, clipboard, brightness and apps like Steam.
+The bar is Plasma's default, on top, without the task list. It shows only the
+workspaces with windows.
 
 ## macOS (AeroSpace)
 
