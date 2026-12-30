@@ -17,7 +17,7 @@ cp ~/dotfiles/git/.config/git/identity.example ~/.config/git/identity   # then f
 
 `install.sh` stows the packages that fit the OS: the shared ones
 everywhere, plus the Wayland desktop (sway, waybar, fuzzel...) on Linux
-outside WSL. `install.sh --list` prints them. Re-running it is safe.
+outside WSL, or `kde` instead when it runs inside KDE Plasma. `install.sh --list` prints them. Re-running it is safe.
 
 `--no-folding` links files, never whole directories, so runtime state in
 `~/.claude` and `~/.config/*` stays out of the repo.
@@ -58,6 +58,20 @@ On Apple Silicon, with Homebrew in `/opt/homebrew`:
 
 mise and rtk are optional: the shell skips mise when it is missing, and
 the Claude hook skips rtk.
+
+## KDE Plasma (SteamOS)
+
+Gives Plasma 6 the sway keys, tiling and bar. After stowing `kde`, run it
+inside the Plasma session:
+
+```bash
+~/.config/kde-sway/apply.sh
+```
+
+It installs [Krohnkite](https://codeberg.org/anametologin/Krohnkite) in
+`$HOME`, creates 10 workspaces and replaces the panels with a top bar. The
+first run saves the previous config in `~/.local/state/kde-sway/before`;
+`~/.config/kde-sway/shortcuts.py undo` restores the old keys.
 
 ## Wallpaper
 

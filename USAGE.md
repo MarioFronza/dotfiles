@@ -57,6 +57,26 @@ a left click cycles profiles.
 The `shot`, `perf` and `power` zsh functions do the same from a shell
 (Linux only).
 
+## KDE Plasma
+
+`kde/.config/kde-sway` mirrors the sway keys through Krohnkite. Focus, move,
+workspaces, terminal, launcher, close, fullscreen and float are the same.
+What differs:
+
+| Key | Does |
+|---|---|
+| `Super+Ctrl+h/j/k/l` | Resize, there is no resize mode |
+| `Super+e` / `Super+s` / `Super+w` | Columns / stacked / one window at a time |
+| `Super+Tab` | Overview |
+| `Super+Shift+t` | Capture a region (Spectacle) |
+| `Super+Shift+p` | Cycle the power profile |
+| `Super+Escape` / `Super+Shift+e` | Logout screen |
+| `Ctrl+Alt+l` | Lock |
+| `Super+n` | Files (Dolphin) |
+
+There are 10 fixed workspaces; the bar shows only the ones with windows.
+There is no manual split and no scratchpad.
+
 ## macOS (AeroSpace)
 
 `aerospace/.config/aerospace/aerospace.toml` mirrors the sway keys with
@@ -121,3 +141,4 @@ Copy mode is vi: `v` starts a selection, `y` copies it. The mouse works.
 | Aliases | `zsh/.config/zsh/aliases` |
 | Tmux | `tmux/.config/tmux/tmux.conf` |
 | Bar | `waybar/.config/waybar/` |
+| KDE keys, tiling and bar | `kde/.config/kde-sway/` |
