@@ -76,8 +76,8 @@ What differs:
 
 There are 10 fixed workspaces and no manual split or scratchpad.
 
-The bar is Plasma's default, on top, without the task list. It shows only the
-workspaces with windows.
+The bar is Plasma's default, on top, with the clock centered and no task list.
+It shows only the workspaces with windows.
 
 ## macOS (AeroSpace)
 
