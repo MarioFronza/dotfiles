@@ -18,7 +18,13 @@ if (done) {
         widget.reloadConfig();
     };
 
+    // Plasma leaves 4px between widgets; waybar pads its modules.
+    var gap = function (length) {
+        add("org.kde.plasma.panelspacer", "General", { expanding: false, length: length });
+    };
+
     add("org.kde.plasma.kicker", "General", { icon: "@LOGO@" }); // apply.sh fills it in
+    gap(4);
     add("local.workspaces.sway", "General", {});
     add("org.kde.plasma.panelspacer", "General", {});
     add("org.kde.plasma.digitalclock", "Appearance", {
@@ -40,11 +46,17 @@ if (done) {
         hiddenItems: tray.concat("steam", "ibus-ui-gtk3"), shownItems: []
     });
 
+    gap(10);
     add("org.kde.plasma.volume", "General", {});
+    gap(10);
     add("org.kde.plasma.bluetooth", "General", {});
+    gap(10);
     add("org.kde.plasma.networkmanagement", "General", {});
+    gap(10);
     add("org.kde.plasma.battery", "General", {});
+    gap(10);
     add("org.kde.plasma.lock_logout", "General", { show_lockScreen: false, show_requestLogoutScreen: true });
+    gap(4);
 
     old.forEach(function (p) { p.remove(); });
     print("panel created");
