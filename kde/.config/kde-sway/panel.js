@@ -9,7 +9,7 @@ if (done) {
     var bar = new Panel;
     bar.location = "top";
     bar.height = 32;
-    bar.floating = true;
+    bar.floating = false;
     bar.lengthMode = "fill";
 
     var menu = bar.addWidget("org.kde.plasma.kicker");
