@@ -52,19 +52,13 @@ list_on() {
   printf '%s\n' "$out"
 }
 
-if ! XDG_CURRENT_DESKTOP=sway list_on Linux | grep -qx sway; then
+if ! list_on Linux | grep -qx sway; then
   echo "FAIL: install.sh --list leaves the desktop out on Linux"
   failures=$((failures + 1))
 fi
 
 if WSL_DISTRO_NAME=Arch list_on Linux | grep -qx sway; then
   echo "FAIL: install.sh --list keeps the desktop on WSL"
-  failures=$((failures + 1))
-fi
-
-kde_list=$(XDG_CURRENT_DESKTOP=KDE list_on Linux)
-if ! grep -qx kde <<<"$kde_list" || grep -qx sway <<<"$kde_list"; then
-  echo "FAIL: install.sh --list on KDE must add kde and leave sway out"
   failures=$((failures + 1))
 fi
 
